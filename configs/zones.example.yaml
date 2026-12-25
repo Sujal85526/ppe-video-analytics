@@ -1,0 +1,32 @@
+# Example CCTV polygon safety-zone configuration.
+# Set `normalized: true` to express coordinates in [0.0, 1.0] relative to frame width/height,
+# or `normalized: false` to use raw pixel coordinates.
+
+zones:
+  - zone_id: loading_bay_ppe
+    name: Loading Bay (Helmet + Vest Required)
+    normalized: true
+    restricted: false
+    required_ppe:
+      - helmet
+      - vest
+    anchor: footpoint
+    polygon:
+      - [0.08, 0.35]
+      - [0.58, 0.35]
+      - [0.64, 0.95]
+      - [0.04, 0.95]
+
+  - zone_id: crane_exclusion
+    name: Overhead Crane Exclusion Zone
+    normalized: true
+    restricted: true
+    required_ppe:
+      - helmet
+      - vest
+    anchor: footpoint
+    polygon:
+      - [0.66, 0.40]
+      - [0.96, 0.40]
+      - [0.98, 0.92]
+      - [0.64, 0.92]

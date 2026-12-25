@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ppe-video-analytics"
+version = "0.1.0"
+description = "Real-time RTSP/CCTV safety-critical video analytics & PPE detection pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sujal Rajput" }]
+dependencies = [
+    "fastapi>=0.115.0",
+    "numpy>=1.26.0",
+    "opencv-python-headless>=4.10.0",
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "pyyaml>=6.0.1",
+    "uvicorn[standard]>=0.30.0",
+]
+
+[project.optional-dependencies]
+onnx = [
+    "onnxruntime>=1.19.0",
+]
+tracking = [
+    "supervision>=0.23.0",
+]
+train = [
+    "albumentations>=1.4.0",
+    "ultralytics>=8.3.0",
+]
+dev = [
+    "httpx>=0.27.0",
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+ppe-analytics = "ppe_analytics.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ppe_analytics"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

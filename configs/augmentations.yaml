@@ -1,0 +1,38 @@
+# Training & augmentation hyperparameters tuned for fixed-mount CCTV / RTSP viewpoints.
+# Passed to Ultralytics YOLO / RT-DETR trainers via scripts/train.py.
+
+ultralytics:
+  epochs: 80
+  batch: 16
+  imgsz: 640
+  optimizer: AdamW
+  lr0: 0.001
+  lrf: 0.01
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  patience: 20
+
+  # Geometric & mosaic augmentations (no vertical flip: CCTV cameras are upright)
+  mosaic: 1.0
+  close_mosaic: 10
+  mixup: 0.1
+  copy_paste: 0.05
+  degrees: 5.0
+  translate: 0.1
+  scale: 0.5
+  fliplr: 0.5
+  flipud: 0.0
+
+  # Photometric jitter for daylight / warehouse lighting changes
+  hsv_h: 0.015
+  hsv_s: 0.6
+  hsv_v: 0.4
+
+# Optional Albumentations pipeline for RTSP compression artifacts, motion blur, and low light
+albumentations:
+  blur_prob: 0.15
+  motion_blur_prob: 0.15
+  brightness_contrast_prob: 0.35
+  jpeg_compression_prob: 0.25
+  jpeg_quality_range: [45, 95]
+  clahe_prob: 0.1
